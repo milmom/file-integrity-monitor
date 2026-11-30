@@ -1,5 +1,15 @@
 import hashlib
 import os
+import json
+
+def save_baseline(hashes, path):
+  json.dump(hashes, path)
+  return None
+
+def load_baseline(path):
+  data = json.load(path)
+  return data
+  
 
 def scan_folder(folder):
   file_to_hash = {}
@@ -9,7 +19,7 @@ def scan_folder(folder):
       current_hash = hash_file(current_root)
       file_to_hash[current_root] = current_hash
   return file_to_hash
-      
+
 
 def hash_file(path):
   with open(path, "rb") as f:
