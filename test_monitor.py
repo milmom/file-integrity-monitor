@@ -1,4 +1,4 @@
-from monitor import hash_file, scan_folder, compare
+from monitor import hash_file, scan_folder, compare, save_baseline, load_baseline
 
 
 def test_hash_file():
