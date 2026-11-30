@@ -9,7 +9,7 @@ def save_baseline(hashes, path):
 
 def load_baseline(path):
   with open(path, "r") as f:
-    data = json.load(path)
+    data = json.load(f)
     return data
   
 
