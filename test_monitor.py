@@ -11,7 +11,7 @@ def test_compare_on_dicts():
   assert compare({"a.txt": "abc", "b.txt": "def", "c.txt": "ghi"}, {"a.txt": "abc", "b.txt": "xyz", "d.txt": "123"}) == {'changed': ['b.txt'], 'added': ['d.txt'], 'deleted': ['c.txt']}
 
 def test_save_and_load_baseline():
-  Data = scan_folder('test folder')
+  Data = scan_folder('test_folder')
   save_baseline(Data, 'test_baseline.json')
   Other_Data = load_baseline('test_baseline.json')
   assert Other_Data == Data
