@@ -3,10 +3,12 @@ import os
 import json
 
 def save_baseline(hashes, path):
-  json.dump(hashes, path)
+  with open(path, "w") as f:
+  json.dump(hashes, f)
   return None
 
 def load_baseline(path):
+  with open(path, "r") as f:
   data = json.load(path)
   return data
   
