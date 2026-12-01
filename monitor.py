@@ -53,6 +53,7 @@ if __name__ == "__main__":
     else if sys.argv[1] == 'baseline':
         scan = scan_folder(sys.argv[2])
         save_baseline(scan, sys.argv[3])
+        print('Baseline saved:', len(scan), 'files.')
     else if sys.argv[1] == 'check':
         baseline = load_baseline(sys.argv[3])
         fresh_scan = scan_folder(sys.argv[2])
