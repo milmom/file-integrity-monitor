@@ -77,7 +77,7 @@ if __name__ == "__main__":
               print('No changes')
         else:
             print("The folder doesn't exist. Try again with an existing folder.")
-          return
+            return
             
     else:
       print('ERROR: Bad mode | Usage: python3 monitor.py baseline <folder> <baseline_file> or python3 monitor.py check <folder> <baseline_file>')
