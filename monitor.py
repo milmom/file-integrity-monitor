@@ -50,11 +50,11 @@ if __name__ == "__main__":
     num = sys.argv
     if len(num) < 4:
         print('Usage: python3 monitor.py baseline <folder> <baseline_file> | python3 monitor.py check <folder> <baseline_file>')
-    else if sys.argv[1] == 'baseline':
+    elif sys.argv[1] == 'baseline':
         scan = scan_folder(sys.argv[2])
         save_baseline(scan, sys.argv[3])
         print('Baseline saved:', len(scan), 'files.')
-    else if sys.argv[1] == 'check':
+    elif sys.argv[1] == 'check':
         baseline = load_baseline(sys.argv[3])
         fresh_scan = scan_folder(sys.argv[2])
         comparison = compare(baseline, fresh_scan)
@@ -69,7 +69,3 @@ if __name__ == "__main__":
     else:
       print('ERROR: Bad mode | Usage: python3 monitor.py baseline <folder> <baseline_file> or python3 monitor.py check <folder> <baseline_file>')
           
-      
-        else:
-            report(sys.argv[1], num, window) 
-
