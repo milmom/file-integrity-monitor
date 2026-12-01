@@ -65,16 +65,19 @@ if __name__ == "__main__":
     elif sys.argv[1] == 'check':
         if os.path.isdir(sys.argv[2]) == True:
             baseline = load_baseline(sys.argv[3])
-            fresh_scan = scan_folder(sys.argv[2])
-            comparison = compare(baseline, fresh_scan)
-            for path in comparison['changed']:
-              print('CHANGED:', path)
-            for path in comparison['added']:
-              print('ADDED:', path)
-            for path in comparison['deleted']:
-              print('DELETED:', path)
-            if comparison['changed'] == [] and comparison['added'] == [] and comparison['deleted'] == []:
-              print('No changes')
+            if baseline == None:
+              print('No baseline exists. Try to load the baseline file again.')
+            else:
+              fresh_scan = scan_folder(sys.argv[2])
+              comparison = compare(baseline, fresh_scan)
+              for path in comparison['changed']:
+                print('CHANGED:', path)
+              for path in comparison['added']:
+                print('ADDED:', path)
+              for path in comparison['deleted']:
+                print('DELETED:', path)
+              if comparison['changed'] == [] and comparison['added'] == [] and comparison['deleted'] == []:
+                print('No changes')
         else:
             print("The folder doesn't exist. Try again with an existing folder.")
         
