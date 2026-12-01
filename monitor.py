@@ -57,8 +57,17 @@ if __name__ == "__main__":
         baseline = load_baseline(sys.argv[3])
         fresh_scan = scan_folder(sys.argv[2])
         comparison = compare(baseline, fresh_scan)
-        for change in "changed":
-          print(['changed'[i]])
+        for path in comparison['changed']:
+          print('CHANGED:', path)
+        for path in comparison['added']:
+          print('ADDED:', path)
+        for path in comparison['deleted']:
+          print('DELETED:', path)
+        if comparison['changed'] == [] and comparison['added'] == [] and comparison['deleted'] == []:
+          pass
+    else:
+      print('ERROR: Bad mode | Usage: python3 monitor.py baseline <folder> <baseline_file> or python3 monitor.py check <folder> <baseline_file>')
+          
       
         else:
             report(sys.argv[1], num, window) 
