@@ -9,9 +9,13 @@ def save_baseline(hashes, path):
     return None
 
 def load_baseline(path):
-  with open(path, "r") as f:
+  try:
+    with open(path, "r") as f:
     data = json.load(f)
     return data
+  except FileNotFoundError:
+    print("Error: Baseline file not found.")
+    return
   
 
 def scan_folder(folder):
