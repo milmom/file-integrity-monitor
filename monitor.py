@@ -11,7 +11,7 @@ def save_baseline(hashes, path):
 def load_baseline(path):
   try:
     with open(path, "r") as f:
-    data = json.load(f)
+      data = json.load(f)
     return data
   except FileNotFoundError:
     print("Error: Baseline file not found.")
