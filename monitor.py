@@ -61,7 +61,7 @@ if __name__ == "__main__":
           print('Baseline saved:', len(scan), 'files.')
         else:
           print("The folder doesn't exist. Try again with an existing folder.")
-          return 
+        return 
     elif sys.argv[1] == 'check':
         if os.path.isdir(sys.argv[2]) == True:
             baseline = load_baseline(sys.argv[3])
@@ -77,7 +77,7 @@ if __name__ == "__main__":
               print('No changes')
         else:
             print("The folder doesn't exist. Try again with an existing folder.")
-            return
+        return
             
     else:
       print('ERROR: Bad mode | Usage: python3 monitor.py baseline <folder> <baseline_file> or python3 monitor.py check <folder> <baseline_file>')
