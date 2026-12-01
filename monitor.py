@@ -48,7 +48,7 @@ def compare(old, new):
 if __name__ == "__main__":        
     
     num = sys.argv
-    if num is < 4:
+    if len(num) < 4:
         print('Usage: python3 monitor.py baseline <folder> <baseline_file> | python3 monitor.py check <folder> <baseline_file>')
     else if sys.argv[1] == 'baseline':
         scan = scan_folder(sys.argv[2])
