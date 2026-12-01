@@ -51,21 +51,30 @@ if __name__ == "__main__":
     if len(num) < 4:
         print('Usage: python3 monitor.py baseline <folder> <baseline_file> | python3 monitor.py check <folder> <baseline_file>')
     elif sys.argv[1] == 'baseline':
-        scan = scan_folder(sys.argv[2])
-        save_baseline(scan, sys.argv[3])
-        print('Baseline saved:', len(scan), 'files.')
+        if os.path.isdir(sys.argv[2]) == True:
+          scan = scan_folder(sys.argv[2])
+          save_baseline(scan, sys.argv[3])
+          print('Baseline saved:', len(scan), 'files.')
+        else:
+          print("The folder doesn't exist. Try again with an existing folder.")
+          return 
     elif sys.argv[1] == 'check':
-        baseline = load_baseline(sys.argv[3])
-        fresh_scan = scan_folder(sys.argv[2])
-        comparison = compare(baseline, fresh_scan)
-        for path in comparison['changed']:
-          print('CHANGED:', path)
-        for path in comparison['added']:
-          print('ADDED:', path)
-        for path in comparison['deleted']:
-          print('DELETED:', path)
-        if comparison['changed'] == [] and comparison['added'] == [] and comparison['deleted'] == []:
-          print('No changes')
+        if os.path.isdir(sys.argv[2]) == True:
+            baseline = load_baseline(sys.argv[3])
+            fresh_scan = scan_folder(sys.argv[2])
+            comparison = compare(baseline, fresh_scan)
+            for path in comparison['changed']:
+              print('CHANGED:', path)
+            for path in comparison['added']:
+              print('ADDED:', path)
+            for path in comparison['deleted']:
+              print('DELETED:', path)
+            if comparison['changed'] == [] and comparison['added'] == [] and comparison['deleted'] == []:
+              print('No changes')
+        else:
+            print("The folder doesn't exist. Try again with an existing folder.")
+          return
+            
     else:
       print('ERROR: Bad mode | Usage: python3 monitor.py baseline <folder> <baseline_file> or python3 monitor.py check <folder> <baseline_file>')
           
