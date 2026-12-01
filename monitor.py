@@ -65,7 +65,7 @@ if __name__ == "__main__":
         for path in comparison['deleted']:
           print('DELETED:', path)
         if comparison['changed'] == [] and comparison['added'] == [] and comparison['deleted'] == []:
-          pass
+          print('No changes')
     else:
       print('ERROR: Bad mode | Usage: python3 monitor.py baseline <folder> <baseline_file> or python3 monitor.py check <folder> <baseline_file>')
           
