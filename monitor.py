@@ -1,6 +1,7 @@
 import hashlib
 import os
 import json
+import sys
 
 def save_baseline(hashes, path):
   with open(path, "w") as f:
@@ -43,3 +44,22 @@ def compare(old, new):
       status['deleted'].append(path)
 
   return status
+
+if __name__ == "__main__":        
+    
+    num = sys.argv
+    if num is < 4:
+        print('Usage: python3 monitor.py baseline <folder> <baseline_file> | python3 monitor.py check <folder> <baseline_file>')
+    else if sys.argv[1] == 'baseline':
+        scan = scan_folder(sys.argv[2])
+        save_baseline(scan, sys.argv[3])
+    else if sys.argv[1] == 'check':
+        baseline = load_baseline(sys.argv[3])
+        fresh_scan = scan_folder(sys.argv[2])
+        comparison = compare(baseline, fresh_scan)
+        for change in "changed":
+          print(['changed'[i]])
+      
+        else:
+            report(sys.argv[1], num, window) 
+
